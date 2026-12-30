@@ -253,14 +253,16 @@ details p{margin:0 0 24px;color:var(--mute);max-width:560px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .field{display:grid;gap:6px}
 .field label{font-size:13px;font-weight:600;color:var(--mute)}
-.field input,.field select,.field textarea{height:52px;background:transparent;border:1px solid var(--line);border-radius:0;padding:0 14px;color:var(--ink);-webkit-appearance:none;appearance:none}
+.field input,.field select,.field textarea,.form input:not([name="url"]),.form textarea{height:52px;background:transparent;border:1px solid var(--line);border-radius:0;padding:0 14px;color:var(--ink);-webkit-appearance:none;appearance:none}
 .field select{background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-size:5px 5px;background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-repeat:no-repeat}
 html[dir="rtl"] .field select{background-position:20px 50%,15px 50%}
 .field select option{color:#010F2A}
-.field textarea{height:112px;padding:12px 14px;resize:vertical}
+.field textarea,.form textarea{height:112px;padding:12px 14px;resize:vertical}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--mint);outline:none}
+.form input:focus,.form textarea:focus{border-color:var(--mint);outline:none}
 .form small{color:var(--mute);font-size:13px}
 .form .btn{justify-self:start}
+.form [role="status"]{min-height:1em;margin:0;color:var(--mute)}
 .social{display:flex;gap:8px;margin-top:24px}
 .social a{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);transition:background-color .25s,color .25s,border-color .25s}
 .social svg{width:20px;height:20px;fill:currentColor}

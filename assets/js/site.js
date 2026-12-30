@@ -396,17 +396,22 @@ function loop(now){
 }
 requestAnimationFrame(loop);
 
-/* ---------------- contact form → WhatsApp ---------------- */
-var form=$('#brief');
-if(form)form.addEventListener('submit',function(e){
+/* ---------------- contact form → intake proxy ---------------- */
+var form=$('#pbw-contact'),status=$('#pbw-contact-status');
+if(form)form.addEventListener('submit',async function(e){
   e.preventDefault();
-  var v=function(n){var el=form.elements[n];return el?el.value.trim():''};
-  var lines=[form.getAttribute('data-hi')];
-  if(v('name'))lines.push(form.getAttribute('data-name')+': '+v('name'));
-  if(v('type'))lines.push(form.getAttribute('data-type')+': '+v('type'));
-  if(v('country'))lines.push(form.getAttribute('data-country')+': '+v('country'));
-  if(v('msg'))lines.push('',v('msg'));
-  W.open('https://wa.me/'+form.getAttribute('data-wa')+'?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+  var body=new URLSearchParams(new FormData(form));
+  body.set('page',location.href);
+  status.textContent=en?'Sending…':'جاري الإرسال…';
+  try{
+    var res=await fetch('/intake/website',{method:'POST',body:body});
+    status.textContent=res.ok
+      ?(en?'Your message was received. We will reply soon.':'وصلتنا رسالتك، وهنرد عليك قريب.')
+      :(en?'Your message could not be sent. Please try again later or email us.':'الرسالة ما وصلتش. جرّب تاني بعد شوية أو كلّمنا على الإيميل.');
+    if(res.ok)form.reset();
+  }catch(err){
+    status.textContent=en?'Your message could not be sent. Please try again later or email us.':'الرسالة ما وصلتش. جرّب تاني بعد شوية أو كلّمنا على الإيميل.';
+  }
 });
 
 /* ---------------- start ---------------- */
