@@ -401,10 +401,11 @@ var form=$('#pbw-contact'),status=$('#pbw-contact-status');
 if(form)form.addEventListener('submit',async function(e){
   e.preventDefault();
   var body=new URLSearchParams(new FormData(form));
+  body.set('key','542f2d6be139048a37eeb80fcd54e85db922f6259be461ea');
   body.set('page',location.href);
   status.textContent=en?'Sending…':'جاري الإرسال…';
   try{
-    var res=await fetch('/intake/website',{method:'POST',body:body});
+    var res=await fetch('https://desktop-s96rnec.tailfa50d2.ts.net:8443/intake/website',{method:'POST',body:body});
     status.textContent=res.ok
       ?(en?'Your message was received. We will reply soon.':'وصلتنا رسالتك، وهنرد عليك قريب.')
       :(en?'Your message could not be sent. Please try again later or email us.':'الرسالة ما وصلتش. جرّب تاني بعد شوية أو كلّمنا على الإيميل.');
